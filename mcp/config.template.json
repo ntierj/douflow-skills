@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "douflow": {
+      "command": "node",
+      "args": [
+        "<从 DouFlow 设置页复制的 douflow-mcp-server.mjs 绝对路径>"
+      ],
+      "env": {
+        "DOUFLOW_AGENT_URL": "http://127.0.0.1:38767",
+        "DOUFLOW_AGENT_CONFIG_PATH": "<本机 agent_config.json 绝对路径>"
+      }
+    }
+  }
+}

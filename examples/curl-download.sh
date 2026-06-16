@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# 下载抖音视频 — 需 DouFlow 客户端已开启 Agent 侦听
+# 用法：export DOUFLOW_AGENT_TOKEN="从 DouFlow 高级设置复制" && ./curl-download.sh "https://v.douyin.com/xxxx/"
+
+set -euo pipefail
+
+URL="${1:?用法: $0 <douyin-url>}"
+BASE="${DOUFLOW_AGENT_URL:-http://127.0.0.1:38767}"
+TOKEN="${DOUFLOW_AGENT_TOKEN:?请设置 DOUFLOW_AGENT_TOKEN（DouFlow 设置 → 高级）}"
+
+echo "Creating download job for: $URL"
+
+JOB=$(curl -s -X POST "$BASE/v1/jobs" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d "{\"skill\":\"douyin.download_video\",\"input\":{\"url\":\"$URL\"}}")
+
+echo "$JOB" | jq .
+
+JOB_ID=$(echo "$JOB" | jq -r '.id // empty')
+if [ -z "$JOB_ID" ]; then
+  echo "Failed to create job" >&2
+  exit 1
+fi
+
+echo "Job ID: $JOB_ID — polling..."
+
+for _ in $(seq 1 60); do
+  STATUS=$(curl -s "$BASE/v1/jobs/$JOB_ID" -H "Authorization: Bearer $TOKEN")
+  STATE=$(echo "$STATUS" | jq -r '.status')
+  echo "Status: $STATE"
+  if [ "$STATE" = "completed" ] || [ "$STATE" = "failed" ] || [ "$STATE" = "cancelled" ]; then
+    echo "$STATUS" | jq .
+    exit 0
+  fi
+  sleep 2
+done
+
+echo "Timeout waiting for job" >&2
+exit 1
