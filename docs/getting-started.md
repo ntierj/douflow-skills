@@ -78,5 +78,5 @@ cp skills/douflow-agent/SKILL.md ~/.cursor/skills/douflow-agent/
 
 - [下载视频场景](../recipes/download-video.md)
 - [提取字幕场景](../recipes/extract-subtitle.md)
-- [一键成片（Pro）](../recipes/one-click-video.md)
+- [一键成片（Pro）](../recipes/one-click-video.md) — 跟 AI 说一句话，数字人自动成片
 - [排错](troubleshooting.md)

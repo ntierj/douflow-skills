@@ -34,4 +34,4 @@
 ## 还想做什么？
 
 - [提取字幕（免费）](extract-subtitle.md)
-- [一键成片（Pro）](one-click-video.md)
+- [一键成片（Pro）](one-click-video.md) — 需 Pro；免费用户可先体验下载与字幕

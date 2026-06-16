@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1 — 2026-06-16
+
+- 强化 Pro「一句话一键数字人成片」说明（README、recipe、SKILL.md）
+
 ## v0.1.0 — 2026-06-16
 
 - 首次发布 DouFlow Skills 开源引流仓库

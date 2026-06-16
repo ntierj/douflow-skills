@@ -1,6 +1,6 @@
 # DouFlow Skills
 
-在 **Claude / Cursor / OpenClaw** 里用自然语言 **免费下载抖音视频、提取字幕**。
+在 **Claude / Cursor / OpenClaw** 里用自然语言 **免费下载抖音视频、提取字幕**；Pro 用户 **跟 AI 说一句话，即可一键出数字人成片**。
 
 > **本仓库是 AI 接入说明，不是独立下载工具。**  
 > 使用前请先 [安装 DouFlow 桌面客户端](https://douflow.top/download?utm_source=github&utm_medium=skills) 并登录。
@@ -18,7 +18,18 @@ DouFlow Skills 教 AI 如何调用本机 DouFlow App 的能力。真正的下载
 
 | 能力 | 说明 |
 |------|------|
-| **一键成片** | 抖音链接或口播稿 → 完整 MP4 成片 |
+| **一句话一键成片** | 对 AI 说一句话 → DouFlow 自动完成脚本、配音、数字人画面、剪辑导出 |
+| **数字人口播成片** | 虚拟数字人出镜讲解，默认走 App「创作自动化」里的成片配置 |
+
+**无需在对话里配置模板、音色或分镜**——跟 AI 说清楚链接或口播稿即可；DouFlow 会在本机跑完与 App「全自动制作」相同的 Pipeline，成片保存到本机成片库。
+
+示例（Pro 用户，对 AI 说其中一句即可）：
+
+> 把这个抖音链接做成数字人视频：https://v.douyin.com/xxxx
+
+> 用下面这段口播稿一键成片：（粘贴脚本）
+
+详见 [一键成片说明（Pro）](recipes/one-click-video.md)。
 
 ## 3 步开始
 
@@ -62,7 +73,7 @@ cp skills/douflow-agent/SKILL.md ~/.cursor/skills/douflow-agent/
 
 - [用 AI 下载抖音视频（免费）](recipes/download-video.md)
 - [用 AI 提取字幕（免费）](recipes/extract-subtitle.md)
-- [用 AI 一键成片（Pro）](recipes/one-click-video.md)
+- [跟 AI 说一句话，一键数字人成片（Pro）](recipes/one-click-video.md)
 
 ## 常见问题
 

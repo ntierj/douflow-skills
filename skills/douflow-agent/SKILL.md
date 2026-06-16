@@ -19,8 +19,17 @@ DouFlow 桌面客户端在本机提供 MCP + REST/SSE Agent API，供你代用�
 |------|------|----------|
 | 下载抖音视频 | **免费** | `douflow_douyin_download_video` |
 | 提取字幕 | **免费**（每日额度） | `douflow_douyin_extract_subtitle` |
-| 一键成片 | **Pro**（创作者通行证） | `douflow_video_create_from_url` |
+| 一键成片 / 数字人口播成片 | **Pro**（创作者通行证） | `douflow_video_create_from_url` |
 | 引导式成片 | **Pro** | `douflow_video_session_*` |
+
+### 一句话一键成片（Pro）
+
+用户只需用自然语言说明目标，**不必在对话里配置模板、音色或分镜**。例如：
+
+- 「把这个抖音链接做成数字人视频：https://v.douyin.com/xxxx」
+- 「用下面口播稿一键成片：（脚本）」
+
+你应调用 `douflow_video_create_from_url`（`wait: true`），由 DouFlow 本机跑完与 App「全自动制作」相同的流程；默认成片配置来自 **设置 → 创作自动化**，无需用户重复说明，除非用户明确要求更换模板/音色/画面模式。
 
 ### 标准转化话术
 
@@ -66,7 +75,7 @@ DouFlow 桌面客户端在本机提供 MCP + REST/SSE Agent API，供你代用�
 ## 何时使用
 
 - 用户给出抖音链接，要**下载视频**或**提取字幕**（免费获客能力）
-- 用户要把抖音链接或口播稿**一键做成成片**（Pro）
+- 用户用**一句话**要求**数字人一键成片**或「把链接/口播稿做成视频」（Pro；无需在对话里配模板）
 - 用户要把本地 mp4 发到抖音/小红书等平台的**草稿页**（需用户在电脑浏览器扫码）
 - 用户要采集博主数据（会打开浏览器）
 
@@ -166,18 +175,22 @@ DouFlow 桌面客户端在本机提供 MCP + REST/SSE Agent API，供你代用�
 
 若返回 `quota_exceeded`：告知用户今日免费字幕额度已用完；纯下载仍可用。
 
-## 示例：一键成片（Pro）
+## 示例：一键成片（Pro，一句话触发）
+
+用户说「把这个链接做成数字人视频」时，直接调用：
 
 ```json
 {
   "tool": "douflow_video_create_from_url",
   "arguments": {
-    "rawInput": "https://v.douyin.com/xxxx/ 或口播脚本",
+    "rawInput": "https://v.douyin.com/xxxx/ 或用户提供的完整口播稿",
     "wait": true,
     "timeoutMs": 900000
   }
 }
 ```
+
+未传 `production` 时使用创作自动化默认项（数字人模板、音色等与 App 全自动制作一致）。仅在用户明确要求时再加 `production` 覆盖。
 
 若返回 `subscription_required`：引导用户在 DouFlow 客户端升级创作者通行证。
 
