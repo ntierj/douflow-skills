@@ -1,37 +1,45 @@
-# 用 AI 下载抖音视频（免费）
+# 用 AI 下载抖音视频
 
-## 你能得到什么
-
-- 本机 **MP4 文件**（无水印）
-- 可选：视频元信息（标题、作者等，视 DouFlow 返回而定）
-
-## 前提
-
-- 已 [安装 DouFlow](https://douflow.top/download?utm_source=github&utm_medium=skills) 并登录
-- Agent 侦听已开启，**下载视频** Skill 已勾选
-- AI 工具已配置 DouFlow MCP 并安装 `douflow-agent` Skill
+这个场景适合把一个抖音链接保存成本机 MP4，后续再做字幕、拆解、二创素材整理或成片制作。
 
 ## 对 AI 说
 
-```
-帮我把 https://v.douyin.com/xxxx 下载到本地
+```text
+帮我把这个抖音链接下载到本地：https://v.douyin.com/xxxx
 ```
 
-也支持完整抖音链接或分享文案中的短链。
+也可以直接粘贴完整分享文案，DouFlow 会尝试解析其中的短链。
+
+## 你会得到
+
+- 本机 MP4 文件路径
+- 可选的视频标题、作者等元信息，具体以 DouFlow 返回为准
+
+## 前提
+
+- 已 [安装并登录 DouFlow](https://douflow.top/download?utm_source=github&utm_medium=skills)
+- DouFlow **设置 → Agent / Skills 接入** 已开启 Agent 侦听
+- **下载视频** Skill 已勾选
+- AI 工具已配置 DouFlow MCP，并安装 `douflow-agent` Skill
 
 ## AI 会做什么
 
-1. 调用 `douflow_health_check`（若尚未自检）
-2. 调用 `douflow_douyin_download_video`，`wait: true`
-3. 返回本机 MP4 路径
+1. 必要时先调用 `douflow_health_check` 和 `douflow_list_skills`
+2. 调用 `douflow_douyin_download_video`，传入链接，`wait: true`
+3. 等待任务完成
+4. 返回本机 MP4 路径
+
+## 额度说明
+
+下载属于免费入口能力，具体额度和账号策略以 DouFlow 客户端显示为准。字幕额度用尽不会影响纯下载能力。
 
 ## 没有 DouFlow？
 
-本能力由 **DouFlow 桌面客户端** 提供，GitHub 上的 Skill 只是接入说明。
+本能力由 DouFlow 桌面客户端在本机执行，GitHub Skill 只负责告诉 AI 如何调用。
 
 → [下载 DouFlow](https://douflow.top/download?utm_source=github&utm_medium=skills)
 
-## 还想做什么？
+## 下一步
 
-- [提取字幕（免费）](extract-subtitle.md)
-- [一键成片（Pro）](one-click-video.md) — 需 Pro；免费用户可先体验下载与字幕
+- [提取字幕](extract-subtitle.md)
+- [一句话数字人成片](one-click-video.md)

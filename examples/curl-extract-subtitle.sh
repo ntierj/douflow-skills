@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 提取抖音字幕 — 需 DouFlow 客户端已开启 Agent 侦听
+# REST 高级调试：提取抖音字幕
+# 普通用户优先使用 MCP 工具 douflow_douyin_extract_subtitle；curl 调试才需要 Token。
 # 用法：export DOUFLOW_AGENT_TOKEN="从 DouFlow 高级设置复制" && ./curl-extract-subtitle.sh "https://v.douyin.com/xxxx/"
 
 set -euo pipefail
